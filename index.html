@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Una flor para ti</title>
+  <style>
+    :root {
+      --bg1: #0b0714;
+      --bg2: #1f0d2b;
+      --petal1: #ff4d8d;
+      --petal2: #ff9ebb;
+      --glow: rgba(255, 77, 141, 0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 35%, var(--bg2), var(--bg1) 70%);
+      color: #fff;
+      font-family: system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+    }
+    .panel {
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      padding: 28px 20px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .flower-wrap {
+      width: 240px;
+      height: 260px;
+      margin: 0 auto 12px;
+      filter: drop-shadow(0 0 26px var(--glow));
+      animation: floatY 4s ease-in-out infinite;
+    }
+    .petal {
+      transform-origin: 120px 120px;
+      animation: bloom 1.4s cubic-bezier(.22,1,.36,1) both;
+    }
+    .p1 { transform: rotate(0deg); }
+    .p2 { transform: rotate(45deg); }
+    .p3 { transform: rotate(90deg); }
+    .p4 { transform: rotate(135deg); }
+    .p5 { transform: rotate(180deg); }
+    .p6 { transform: rotate(225deg); }
+    .p7 { transform: rotate(270deg); }
+    .p8 { transform: rotate(315deg); }
+    h1 {
+      font-size: clamp(1.35rem, 5vw, 1.8rem);
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      line-height: 1.25;
+      text-shadow: 0 0 18px var(--glow);
+    }
+    p {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes bloom {
+      from { opacity: 0; scale: 0.35; }
+      to { opacity: 1; scale: 1; }
+    }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <div class="flower-wrap" aria-hidden="true">
+      <svg viewBox="0 0 240 260" width="100%" height="100%">
+        <defs>
+          <linearGradient id="petGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffd1e3" />
+            <stop offset="55%" stop-color="#ff4d8d" />
+            <stop offset="100%" stop-color="#9d174d" />
+          </linearGradient>
+          <radialGradient id="coreGrad" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#fff3b0" />
+            <stop offset="70%" stop-color="#f59e0b" />
+            <stop offset="100%" stop-color="#b45309" />
+          </radialGradient>
+        </defs>
+        <path d="M120 135 Q116 200 120 255" stroke="#22c55e" stroke-width="7" fill="none" stroke-linecap="round" />
+        <ellipse cx="94" cy="215" rx="24" ry="11" transform="rotate(-25 94 215)" fill="#16a34a" />
+        <ellipse cx="146" cy="205" rx="24" ry="11" transform="rotate(25 146 205)" fill="#22c55e" />
+        <g class="petal p1"><ellipse cx="120" cy="66" rx="28" ry="54" fill="url(#petGrad)" /></g>
+        <g class="petal p2"><ellipse cx="120" cy="66" rx="28" ry="54" fill="url(#petGrad)" /></g>
+        <g class="petal p3"><ellipse cx="120" cy="66" rx="28" ry="54" fill="url(#petGrad)" /></g>
+        <g class="petal p4"><ellipse cx="120" cy="66" rx="28" ry="54" fill="url(#petGrad)" /></g>
+        <g class="petal p5"><ellipse cx="120" cy="66" rx="28" ry="54" fill="url(#petGrad)" /></g>
+        <g class="petal p6"><ellipse cx="120" cy="66" rx="28" ry="54" fill="url(#petGrad)" /></g>
+        <g class="petal p7"><ellipse cx="120" cy="66" rx="28" ry="54" fill="url(#petGrad)" /></g>
+        <g class="petal p8"><ellipse cx="120" cy="66" rx="28" ry="54" fill="url(#petGrad)" /></g>
+        <circle cx="120" cy="120" r="26" fill="url(#coreGrad)" />
+      </svg>
+    </div>
+    <h1>Una flor para la más hermosa</h1>
+  </main>
+</body>
+</html>
